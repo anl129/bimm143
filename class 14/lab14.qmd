@@ -1,0 +1,28 @@
+---
+title: "BIMM_143_lab_14"
+author: "Alana Luu"
+format: pdf
+editor: visual
+---
+
+# Connecting R Studio to Github
+
+install.packages("usethis")
+library(usethis)
+create_github_token()
+
+```{r}
+library(usethis)
+create_github_token()
+```
+
+install.packages("gitcreds")
+library(gitcreds)
+gitcreds_set()
+
+```{r}
+library(gitcreds)
+gitcreds_set()
+```
+
+# RStudio: New Project

@@ -1,0 +1,234 @@
+---
+title: "BIMM_143_lab_10"
+author: "Alana Luu"
+format: pdf
+editor: visual
+---
+
+# 2. Introduction to RCSB Protein Data Bank (PDB)
+
+```{r}
+#  Read CSV file
+pdb_stats <- read.csv("pdb_stats.csv")
+
+# Figuring out number of X-Ray, EM defined and total structures
+xray <- sum(pdb_stats$X.ray)
+em <- sum(pdb_stats$EM)
+total <- sum(pdb_stats$Total)
+print(total)
+
+# Q1.
+  # Percent of structures solved by x-ray
+percent_xray <- ((xray) / total) * 100
+print(percent_xray)
+
+  # Percent of structures Electron Microscopy
+percent_em <- ((em) / total) * 100
+print(percent_em)
+```
+
+```{r}
+# Q2.
+  # Total of "Protein (only)"
+protein_only <- pdb_stats$Total[pdb_stats$Molecular.Type == "Protein (only)"]
+
+  # Total of "Protein/Oligosaccharide"
+protein_oligo <- pdb_stats$Total[pdb_stats$Molecular.Type == "Protein/Oligosaccharide"]
+
+  # Total of "Protein/NA"
+protein_na <- pdb_stats$Total[pdb_stats$Molecular.Type == "Protein/NA"]
+
+  # Total of whole database
+total <- sum(pdb_stats$Total)
+print(total)
+
+  # Total Protein
+protein_total <- protein_only + protein_oligo + protein_na
+
+  # Proportion of structures that are protein
+proportion_protein <- protein_total / total
+
+print(proportion_protein)
+```
+
+## Q1: What percentage of structures in the PDB are solved by X-Ray and Electron Microscopy.
+
+X-Ray: 80.95077% Electron Microscopy: 12.83843%
+
+## Q2: What proportion of structures in the PDB are protein?
+
+Proportion of structures in PDB that are protien: 0.979118
+
+## Q3: Type HIV in the PDB website search box on the home page and determine how many HIV-1 protease structures are in the current PDB?
+
+Looked up HIV \> Human immunodeficiency virus 1 \> (2,466) structures
+
+The PDB Structure Used less \~/Downloads/1hsg.pdb in terminal
+
+# 3. Visualizing the HIV-1 protease structure
+
+![1HSG.image](1HSG%20(1).png)
+
+The important role of water Toggle on the display of all water molecules again.
+
+## Q4: Water molecules normally have 3 atoms. Why do we see just one atom per water molecule in this structure?
+
+We only see one atom per water molecule because hydrogen atoms are not resolved in X-ray crystallography structures at this resolution. As such, only the oxygen atom is modeled.
+
+## Q5: There is a critical “conserved” water molecule in the binding site. Can you identify this water molecule? What residue number does this water molecule have
+
+HOH 301 is the conserved water.
+
+Now you should be able to produce an image similar or even superior to Figure 2 and save it to an image file.
+
+## Q6: Generate and save a figure clearly showing the two distinct chains of HIV-protease along with the ligand. You might also consider showing the catalytic residues ASP 25 in each chain and the critical water (we recommend “Ball & Stick” for these side-chains). Add this figure to your Quarto document.
+
+![1HSG.image](Q6-1HSG.png)
+
+Discussion Topic: Can you think of a way in which indinavir, or even larger ligands and substrates, could enter the binding site?
+
+## Q7: \[Optional\] As you have hopefully observed HIV protease is a homodimer (i.e. it is composed of two identical chains). With the aid of the graphic display can you identify secondary structure elements that are likely to only form in the dimer rather than the monomer?
+
+# 4. Introduction to Bio3D in R
+
+```{r}
+library(bio3d)
+```
+
+```{r}
+pdb <- read.pdb("1hsg")
+pdb
+```
+
+## Q7: How many amino acid residues are there in this pdb object?
+
+198 residues
+
+## Q8: Name one of the two non-protein residues?
+
+HOH (or MK1)
+
+## Q9: How many protein chains are in this structure?
+
+2 chains
+
+```{r}
+attributes(pdb)
+```
+
+```{r}
+# access individual attribute "atom"
+head(pdb$atom)
+```
+
+# 5. Comparative structure analysis of Adenylate Kinase
+
+Installed install.packages("remotes") remotes::install_github("bioboot/bio3dview") install.packages("NGLVieweR")
+
+## Q10. Which of the packages above is found only on BioConductor and not CRAN?
+
+msa
+
+## Q11. Which of the above packages is not found on BioConductor or CRAN?:
+
+bio3d.view
+
+## Q12. True or False? Functions from the pak package can be used to install packages from GitHub and BitBucket?
+
+TRUE
+
+Search and retrieve ADK structures Below we perform a blast search of the PDB database to identify related structures to our query Adenylate kinase (ADK) sequence. In this particular example we use function get.seq() to fetch the query sequence for chain A of the PDB ID 1AKE and use this as input to blast.pdb(). Note that get.seq() would also allow the corresponding UniProt identifier.
+
+```{r}
+library(bio3d)
+aa <- get.seq("1ake_A")
+aa
+```
+
+## Q13. How many amino acids are in this sequence, i.e. how long is this sequence?
+
+214 amino acids
+
+# Required
+
+```{r}
+hits <- NULL
+hits$pdb.id <- c('1AKE_A','6S36_A','6RZE_A','3HPR_A','1E4V_A','5EJE_A','1E4Y_A','3X2S_A','6HAP_A','6HAM_A','4K46_A','3GMT_A','4PZL_A')
+```
+
+```{r}
+# Download releated PDB files
+files <- get.pdb(hits$pdb.id, path="pdbs", split=TRUE, gzip=TRUE)
+```
+
+```{r}
+# Align and superpose structures
+
+# Align related PDBs
+pdbs <- pdbaln(files, fit = TRUE, exefile="msa")
+```
+
+Annotate PDB Structures
+
+```{r}
+# Vector containing PDB database codes
+ids <- basename.pdb(pdbs$id)
+
+anno <- pdb.annotate(ids)
+unique(anno$source)
+anno
+```
+
+PCA
+
+```{r}
+# Perform PCA
+pc.xray <- pca(pdbs)
+plot(pc.xray)
+```
+
+```{r}
+# Calculate RMSD
+rd <- rmsd(pdbs)
+
+# Structure-based clustering
+hc.rd <- hclust(dist(rd))
+grps.rd <- cutree(hc.rd, k=3)
+
+plot(pc.xray, 1:2, col="grey50", bg=grps.rd, pch=21, cex=1)
+```
+
+```{r}
+# Visualize first principal component
+# pc1 <- mktrj(pc.xray, pc=1, file="pc_1.pdb")
+
+# pc1
+```
+
+```{r}
+#Plotting results with ggplot2
+library(ggplot2)
+library(ggrepel)
+
+df <- data.frame(PC1=pc.xray$z[,1], 
+                 PC2=pc.xray$z[,2], 
+                 col=as.factor(grps.rd),
+                 ids=ids)
+
+p <- ggplot(df) + 
+  aes(PC1, PC2, col=col, label=ids) +
+  geom_point(size=2) +
+  geom_text_repel(max.overlaps = 20) +
+  theme(legend.position = "none")
+p
+```
+
+# 6. Normal mode analysis \[optional\]
+
+Function nma() provides normal mode analysis (NMA) on both single structures (if given a singe PDB input object) or the complete structure ensemble (if provided with a PDBS input object). This facilitates characterizing and comparing flexibility profiles of related protein structures.
+
+# NMA of all structures
+
+#modes \<- nma(pdbs) #plot(modes, pdbs, col=grps.rd)
+
+## Q14. What do you note about this plot? Are the black and colored lines similar or different? Where do you think they differ most and why?

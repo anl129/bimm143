@@ -1,0 +1,1066 @@
+% Options for packages loaded elsewhere
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  letterpaper,
+  DIV=11,
+  numbers=noendperiod]{scrartcl}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+% Make \paragraph and \subparagraph free-standing
+\makeatletter
+\ifx\paragraph\undefined\else
+  \let\oldparagraph\paragraph
+  \renewcommand{\paragraph}{
+    \@ifstar
+      \xxxParagraphStar
+      \xxxParagraphNoStar
+  }
+  \newcommand{\xxxParagraphStar}[1]{\oldparagraph*{#1}\mbox{}}
+  \newcommand{\xxxParagraphNoStar}[1]{\oldparagraph{#1}\mbox{}}
+\fi
+\ifx\subparagraph\undefined\else
+  \let\oldsubparagraph\subparagraph
+  \renewcommand{\subparagraph}{
+    \@ifstar
+      \xxxSubParagraphStar
+      \xxxSubParagraphNoStar
+  }
+  \newcommand{\xxxSubParagraphStar}[1]{\oldsubparagraph*{#1}\mbox{}}
+  \newcommand{\xxxSubParagraphNoStar}[1]{\oldsubparagraph{#1}\mbox{}}
+\fi
+\makeatother
+
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{241,243,245}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.40,0.45,0.13}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{\textit{#1}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\ExtensionTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.28,0.35,0.67}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.46,0.62}{#1}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.07,0.07,0.07}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{\textit{#1}}}
+
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+
+
+
+
+
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+
+
+ 
+
+
+\KOMAoption{captions}{tableheading}
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\AtBeginDocument{%
+\ifdefined\contentsname
+  \renewcommand*\contentsname{Table of contents}
+\else
+  \newcommand\contentsname{Table of contents}
+\fi
+\ifdefined\listfigurename
+  \renewcommand*\listfigurename{List of Figures}
+\else
+  \newcommand\listfigurename{List of Figures}
+\fi
+\ifdefined\listtablename
+  \renewcommand*\listtablename{List of Tables}
+\else
+  \newcommand\listtablename{List of Tables}
+\fi
+\ifdefined\figurename
+  \renewcommand*\figurename{Figure}
+\else
+  \newcommand\figurename{Figure}
+\fi
+\ifdefined\tablename
+  \renewcommand*\tablename{Table}
+\else
+  \newcommand\tablename{Table}
+\fi
+}
+\@ifpackageloaded{float}{}{\usepackage{float}}
+\floatstyle{ruled}
+\@ifundefined{c@chapter}{\newfloat{codelisting}{h}{lop}}{\newfloat{codelisting}{h}{lop}[chapter]}
+\floatname{codelisting}{Listing}
+\newcommand*\listoflistings{\listof{codelisting}{List of Listings}}
+\makeatother
+\makeatletter
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\@ifpackageloaded{subcaption}{}{\usepackage{subcaption}}
+\makeatother
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={BIMM\_143\_lab\_08},
+  pdfauthor={Alana Luu},
+  colorlinks=true,
+  linkcolor={blue},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+
+\title{BIMM\_143\_lab\_08}
+\author{Alana Luu}
+\date{}
+\begin{document}
+\maketitle
+
+
+\section{Class 8 Mini-Project:}\label{class-8-mini-project}
+
+\subsection{Unsupervised Learning Analysis of Human Breast Cancer
+Cells}\label{unsupervised-learning-analysis-of-human-breast-cancer-cells}
+
+\section{Set-up}\label{set-up}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\#First load all packages}
+\CommentTok{\# Installed ggplot2 package, calling here}
+\FunctionTok{library}\NormalTok{(ggplot2)}
+
+\DocumentationTok{\#\# ggplot based graph; install.packages("factoextra")}
+\CommentTok{\# library(factoextra)}
+\end{Highlighting}
+\end{Shaded}
+
+\section{1. Overview}\label{overview}
+
+Loaded in tinytex, moved csv files to working directory.
+
+\section{2. Exploratory Data Analysis}\label{exploratory-data-analysis}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Save your input data file into your Project directory}
+\NormalTok{fna.data }\OtherTok{\textless{}{-}} \StringTok{"WisconsinCancer.csv"}
+
+\CommentTok{\# Input data and store as wisc.df}
+\NormalTok{wisc.df }\OtherTok{\textless{}{-}} \FunctionTok{read.csv}\NormalTok{(fna.data, }\AttributeTok{row.names=}\DecValTok{1}\NormalTok{)}
+
+\CommentTok{\#Preview data set}
+\FunctionTok{head}\NormalTok{(wisc.df, }\DecValTok{4}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+         diagnosis radius_mean texture_mean perimeter_mean area_mean
+842302           M       17.99        10.38         122.80    1001.0
+842517           M       20.57        17.77         132.90    1326.0
+84300903         M       19.69        21.25         130.00    1203.0
+84348301         M       11.42        20.38          77.58     386.1
+         smoothness_mean compactness_mean concavity_mean concave.points_mean
+842302           0.11840          0.27760         0.3001             0.14710
+842517           0.08474          0.07864         0.0869             0.07017
+84300903         0.10960          0.15990         0.1974             0.12790
+84348301         0.14250          0.28390         0.2414             0.10520
+         symmetry_mean fractal_dimension_mean radius_se texture_se perimeter_se
+842302          0.2419                0.07871    1.0950     0.9053        8.589
+842517          0.1812                0.05667    0.5435     0.7339        3.398
+84300903        0.2069                0.05999    0.7456     0.7869        4.585
+84348301        0.2597                0.09744    0.4956     1.1560        3.445
+         area_se smoothness_se compactness_se concavity_se concave.points_se
+842302    153.40      0.006399        0.04904      0.05373           0.01587
+842517     74.08      0.005225        0.01308      0.01860           0.01340
+84300903   94.03      0.006150        0.04006      0.03832           0.02058
+84348301   27.23      0.009110        0.07458      0.05661           0.01867
+         symmetry_se fractal_dimension_se radius_worst texture_worst
+842302       0.03003             0.006193        25.38         17.33
+842517       0.01389             0.003532        24.99         23.41
+84300903     0.02250             0.004571        23.57         25.53
+84348301     0.05963             0.009208        14.91         26.50
+         perimeter_worst area_worst smoothness_worst compactness_worst
+842302            184.60     2019.0           0.1622            0.6656
+842517            158.80     1956.0           0.1238            0.1866
+84300903          152.50     1709.0           0.1444            0.4245
+84348301           98.87      567.7           0.2098            0.8663
+         concavity_worst concave.points_worst symmetry_worst
+842302            0.7119               0.2654         0.4601
+842517            0.2416               0.1860         0.2750
+84300903          0.4504               0.2430         0.3613
+84348301          0.6869               0.2575         0.6638
+         fractal_dimension_worst
+842302                   0.11890
+842517                   0.08902
+84300903                 0.08758
+84348301                 0.17300
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Creating new data frame without first column}
+\NormalTok{wisc.data }\OtherTok{\textless{}{-}}\NormalTok{ wisc.df[,}\SpecialCharTok{{-}}\DecValTok{1}\NormalTok{]}
+\end{Highlighting}
+\end{Shaded}
+
+Finally, setup a separate new vector called diagnosis that contains the
+data from the diagnosis column of the original dataset. We will store
+this as a factor (useful for plotting) and use this later to check our
+results.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Create diagnosis vector }
+\NormalTok{diagnosis }\OtherTok{\textless{}{-}} \FunctionTok{factor}\NormalTok{(wisc.df}\SpecialCharTok{$}\NormalTok{diagnosis)}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection{Q1. How many observations?}\label{q1.-how-many-observations}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{nrow}\NormalTok{(wisc.data)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[1] 569
+\end{verbatim}
+
+Q1 Answer: 569 observations
+
+\subsection{Q2. How many are
+malignant?}\label{q2.-how-many-are-malignant}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{table}\NormalTok{(diagnosis)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+diagnosis
+  B   M 
+357 212 
+\end{verbatim}
+
+Q2 Answer: 212 malignant
+
+\subsection{Q3. How many variables end with
+\_mean?}\label{q3.-how-many-variables-end-with-_mean}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{sum}\NormalTok{(}\FunctionTok{grepl}\NormalTok{(}\StringTok{"\_mean$"}\NormalTok{, }\FunctionTok{colnames}\NormalTok{(wisc.data)))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[1] 10
+\end{verbatim}
+
+Q3 Answer: 10 variables end with \_mean
+
+\section{3. Principal Component
+Analysis}\label{principal-component-analysis}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Check column means and standard deviations}
+\FunctionTok{colMeans}\NormalTok{(wisc.data)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+            radius_mean            texture_mean          perimeter_mean 
+           1.412729e+01            1.928965e+01            9.196903e+01 
+              area_mean         smoothness_mean        compactness_mean 
+           6.548891e+02            9.636028e-02            1.043410e-01 
+         concavity_mean     concave.points_mean           symmetry_mean 
+           8.879932e-02            4.891915e-02            1.811619e-01 
+ fractal_dimension_mean               radius_se              texture_se 
+           6.279761e-02            4.051721e-01            1.216853e+00 
+           perimeter_se                 area_se           smoothness_se 
+           2.866059e+00            4.033708e+01            7.040979e-03 
+         compactness_se            concavity_se       concave.points_se 
+           2.547814e-02            3.189372e-02            1.179614e-02 
+            symmetry_se    fractal_dimension_se            radius_worst 
+           2.054230e-02            3.794904e-03            1.626919e+01 
+          texture_worst         perimeter_worst              area_worst 
+           2.567722e+01            1.072612e+02            8.805831e+02 
+       smoothness_worst       compactness_worst         concavity_worst 
+           1.323686e-01            2.542650e-01            2.721885e-01 
+   concave.points_worst          symmetry_worst fractal_dimension_worst 
+           1.146062e-01            2.900756e-01            8.394582e-02 
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{apply}\NormalTok{(wisc.data,}\DecValTok{2}\NormalTok{,sd)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+            radius_mean            texture_mean          perimeter_mean 
+           3.524049e+00            4.301036e+00            2.429898e+01 
+              area_mean         smoothness_mean        compactness_mean 
+           3.519141e+02            1.406413e-02            5.281276e-02 
+         concavity_mean     concave.points_mean           symmetry_mean 
+           7.971981e-02            3.880284e-02            2.741428e-02 
+ fractal_dimension_mean               radius_se              texture_se 
+           7.060363e-03            2.773127e-01            5.516484e-01 
+           perimeter_se                 area_se           smoothness_se 
+           2.021855e+00            4.549101e+01            3.002518e-03 
+         compactness_se            concavity_se       concave.points_se 
+           1.790818e-02            3.018606e-02            6.170285e-03 
+            symmetry_se    fractal_dimension_se            radius_worst 
+           8.266372e-03            2.646071e-03            4.833242e+00 
+          texture_worst         perimeter_worst              area_worst 
+           6.146258e+00            3.360254e+01            5.693570e+02 
+       smoothness_worst       compactness_worst         concavity_worst 
+           2.283243e-02            1.573365e-01            2.086243e-01 
+   concave.points_worst          symmetry_worst fractal_dimension_worst 
+           6.573234e-02            6.186747e-02            1.806127e-02 
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Perform PCA on wisc.data. COMPLETED CODE. }
+\NormalTok{wisc.pr }\OtherTok{\textless{}{-}} \FunctionTok{prcomp}\NormalTok{(wisc.data, }\AttributeTok{scale. =} \ConstantTok{TRUE}\NormalTok{)}
+
+\CommentTok{\# Inspect a summary of the results with the summary() function.}
+\FunctionTok{summary}\NormalTok{(wisc.pr)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+Importance of components:
+                          PC1    PC2     PC3     PC4     PC5     PC6     PC7
+Standard deviation     3.6444 2.3857 1.67867 1.40735 1.28403 1.09880 0.82172
+Proportion of Variance 0.4427 0.1897 0.09393 0.06602 0.05496 0.04025 0.02251
+Cumulative Proportion  0.4427 0.6324 0.72636 0.79239 0.84734 0.88759 0.91010
+                           PC8    PC9    PC10   PC11    PC12    PC13    PC14
+Standard deviation     0.69037 0.6457 0.59219 0.5421 0.51104 0.49128 0.39624
+Proportion of Variance 0.01589 0.0139 0.01169 0.0098 0.00871 0.00805 0.00523
+Cumulative Proportion  0.92598 0.9399 0.95157 0.9614 0.97007 0.97812 0.98335
+                          PC15    PC16    PC17    PC18    PC19    PC20   PC21
+Standard deviation     0.30681 0.28260 0.24372 0.22939 0.22244 0.17652 0.1731
+Proportion of Variance 0.00314 0.00266 0.00198 0.00175 0.00165 0.00104 0.0010
+Cumulative Proportion  0.98649 0.98915 0.99113 0.99288 0.99453 0.99557 0.9966
+                          PC22    PC23   PC24    PC25    PC26    PC27    PC28
+Standard deviation     0.16565 0.15602 0.1344 0.12442 0.09043 0.08307 0.03987
+Proportion of Variance 0.00091 0.00081 0.0006 0.00052 0.00027 0.00023 0.00005
+Cumulative Proportion  0.99749 0.99830 0.9989 0.99942 0.99969 0.99992 0.99997
+                          PC29    PC30
+Standard deviation     0.02736 0.01153
+Proportion of Variance 0.00002 0.00000
+Cumulative Proportion  1.00000 1.00000
+\end{verbatim}
+
+\subsection{Q4. From your results, what proportion of the original
+variance is captured by the first principal component
+(PC1)?}\label{q4.-from-your-results-what-proportion-of-the-original-variance-is-captured-by-the-first-principal-component-pc1}
+
+The proportion of the original variance captured by PC1 is 0.4427.
+
+\subsection{Q5. How many principal components (PCs) are required to
+describe at least 70\% of the original variance in the
+data?}\label{q5.-how-many-principal-components-pcs-are-required-to-describe-at-least-70-of-the-original-variance-in-the-data}
+
+3 PCS; Adding the proportion of variance values associated with PC1, PC2
+and PC3 (0.4427 + 0.1897 + 0.09393) gives us a value of 0.7263, a value
+slightly larger than 70\%.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{print}\NormalTok{(}\FloatTok{0.4427} \SpecialCharTok{+} \FloatTok{0.1897} \SpecialCharTok{+} \FloatTok{0.09393}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[1] 0.72633
+\end{verbatim}
+
+\subsection{Q6. How many principal components (PCs) are required to
+describe at least 90\% of the original variance in the
+data?}\label{q6.-how-many-principal-components-pcs-are-required-to-describe-at-least-90-of-the-original-variance-in-the-data}
+
+7 PCs; Adding the proportion of variance values associated with PC1 to
+PC7 yields a proportion of variance equal to 0.91007.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{print}\NormalTok{(}\FloatTok{0.4427} \SpecialCharTok{+} \FloatTok{0.1897} \SpecialCharTok{+} \FloatTok{0.09393} \SpecialCharTok{+} \FloatTok{0.06602} \SpecialCharTok{+} \FloatTok{0.05496} \SpecialCharTok{+} \FloatTok{0.04025} \SpecialCharTok{+} \FloatTok{0.02251}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[1] 0.91007
+\end{verbatim}
+
+Create a biplot of the wisc.pr using the biplot() function.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{biplot}\NormalTok{(wisc.pr)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{BIMM_143_lab_08_files/figure-pdf/unnamed-chunk-12-1.pdf}}
+
+\subsection{Q7. What stands out to you about this plot? Is it easy or
+difficult to understand?
+Why?}\label{q7.-what-stands-out-to-you-about-this-plot-is-it-easy-or-difficult-to-understand-why}
+
+This plot is very difficult to understand because it is extremely
+cluttered with too many points and labels. The structure is hard to
+interpret and overlapping text makes it unreadable.
+
+\subsubsection{Creating Scatter Plots}\label{creating-scatter-plots}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Creating scatter plot by components 1 and 2}
+\FunctionTok{ggplot}\NormalTok{(wisc.pr}\SpecialCharTok{$}\NormalTok{x) }\SpecialCharTok{+}
+  \FunctionTok{aes}\NormalTok{(PC1, PC2, }\AttributeTok{col =}\NormalTok{ diagnosis) }\SpecialCharTok{+}
+  \FunctionTok{geom\_point}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{BIMM_143_lab_08_files/figure-pdf/unnamed-chunk-13-1.pdf}}
+
+\subsection{Q8. Generate a similar plot for principal components 1 and
+3. What do you notice about these
+plots?}\label{q8.-generate-a-similar-plot-for-principal-components-1-and-3.-what-do-you-notice-about-these-plots}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Repeat for components 1 and 3}
+\FunctionTok{ggplot}\NormalTok{(wisc.pr}\SpecialCharTok{$}\NormalTok{x) }\SpecialCharTok{+}
+  \FunctionTok{aes}\NormalTok{(PC1, PC3, }\AttributeTok{col =}\NormalTok{ diagnosis) }\SpecialCharTok{+}
+  \FunctionTok{geom\_point}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{BIMM_143_lab_08_files/figure-pdf/unnamed-chunk-14-1.pdf}}
+
+I noticed that PC1 still clearly separates benign vs malignant samples,
+indicating that it captures the strongest source of variation related to
+diagnosis. In contrast, PC3 shows less of a clear separation with a lot
+of overlap between the two groups. This suggests that PC3 may capture
+more subtle or secondary patterns in the data rather than the primary
+diagnostic signal.
+
+\subsubsection{Variance Explained}\label{variance-explained}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Compute variance of PCs}
+\NormalTok{pr.var }\OtherTok{\textless{}{-}}\NormalTok{ wisc.pr}\SpecialCharTok{$}\NormalTok{sdev}\SpecialCharTok{\^{}}\DecValTok{2}
+\FunctionTok{head}\NormalTok{(pr.var)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[1] 13.281608  5.691355  2.817949  1.980640  1.648731  1.207357
+\end{verbatim}
+
+Calculate variance explained by each PC
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Variance explained by each principal component: pve}
+\NormalTok{pve }\OtherTok{\textless{}{-}}\NormalTok{ pr.var }\SpecialCharTok{/} \FunctionTok{sum}\NormalTok{(pr.var)}
+
+\CommentTok{\# Plot variance explained for each principal component}
+\FunctionTok{plot}\NormalTok{(}\FunctionTok{c}\NormalTok{(}\DecValTok{1}\NormalTok{,pve), }\AttributeTok{xlab =} \StringTok{"Principal Component"}\NormalTok{, }
+     \AttributeTok{ylab =} \StringTok{"Proportion of Variance Explained"}\NormalTok{, }
+     \AttributeTok{ylim =} \FunctionTok{c}\NormalTok{(}\DecValTok{0}\NormalTok{, }\DecValTok{1}\NormalTok{), }\AttributeTok{type =} \StringTok{"o"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{BIMM_143_lab_08_files/figure-pdf/unnamed-chunk-16-1.pdf}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Alternative scree plot of the same data, note data driven y{-}axis}
+\FunctionTok{barplot}\NormalTok{(pve, }\AttributeTok{ylab =} \StringTok{"Percent of Variance Explained"}\NormalTok{,}
+     \AttributeTok{names.arg=}\FunctionTok{paste0}\NormalTok{(}\StringTok{"PC"}\NormalTok{,}\DecValTok{1}\SpecialCharTok{:}\FunctionTok{length}\NormalTok{(pve)), }\AttributeTok{las=}\DecValTok{2}\NormalTok{, }\AttributeTok{axes =} \ConstantTok{FALSE}\NormalTok{)}
+\FunctionTok{axis}\NormalTok{(}\DecValTok{2}\NormalTok{, }\AttributeTok{at=}\NormalTok{pve, }\AttributeTok{labels=}\FunctionTok{round}\NormalTok{(pve,}\DecValTok{2}\NormalTok{)}\SpecialCharTok{*}\DecValTok{100}\NormalTok{ )}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{BIMM_143_lab_08_files/figure-pdf/unnamed-chunk-17-1.pdf}}
+
+\subsubsection{OPTIONAL: factoextra
+package}\label{optional-factoextra-package}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\DocumentationTok{\#\# ggplot based graph}
+\CommentTok{\#install.packages("factoextra")}
+\CommentTok{\#library(factoextra)}
+\CommentTok{\#fviz\_eig(wisc.pr, addlabels = TRUE)}
+\end{Highlighting}
+\end{Shaded}
+
+\subsubsection{Communicating PCA
+results}\label{communicating-pca-results}
+
+\subsection{Q9. For the first principal component, what is the component
+of the loading vector (i.e.~wisc.pr\$rotation{[},1{]}) for the feature
+concave.points\_mean? This tells us how much this original feature
+contributes to the first PC. Are there any features with larger
+contributions than this
+one?}\label{q9.-for-the-first-principal-component-what-is-the-component-of-the-loading-vector-i.e.-wisc.prrotation1-for-the-feature-concave.points_mean-this-tells-us-how-much-this-original-feature-contributes-to-the-first-pc.-are-there-any-features-with-larger-contributions-than-this-one}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Component of the loading vector for concave.points\_mean }
+\NormalTok{wisc.pr}\SpecialCharTok{$}\NormalTok{rotation[}\StringTok{"concave.points\_mean"}\NormalTok{, }\DecValTok{1}\NormalTok{]}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[1] -0.2608538
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Looking at other components}
+\FunctionTok{sort}\NormalTok{(}\FunctionTok{abs}\NormalTok{(wisc.pr}\SpecialCharTok{$}\NormalTok{rotation[,}\DecValTok{1}\NormalTok{]), }\AttributeTok{decreasing =} \ConstantTok{TRUE}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+    concave.points_mean          concavity_mean    concave.points_worst 
+             0.26085376              0.25840048              0.25088597 
+       compactness_mean         perimeter_worst         concavity_worst 
+             0.23928535              0.23663968              0.22876753 
+           radius_worst          perimeter_mean              area_worst 
+             0.22799663              0.22753729              0.22487053 
+              area_mean             radius_mean            perimeter_se 
+             0.22099499              0.21890244              0.21132592 
+      compactness_worst               radius_se                 area_se 
+             0.21009588              0.20597878              0.20286964 
+      concave.points_se          compactness_se            concavity_se 
+             0.18341740              0.17039345              0.15358979 
+        smoothness_mean           symmetry_mean fractal_dimension_worst 
+             0.14258969              0.13816696              0.13178394 
+       smoothness_worst          symmetry_worst           texture_worst 
+             0.12795256              0.12290456              0.10446933 
+           texture_mean    fractal_dimension_se  fractal_dimension_mean 
+             0.10372458              0.10256832              0.06436335 
+            symmetry_se              texture_se           smoothness_se 
+             0.04249842              0.01742803              0.01453145 
+\end{verbatim}
+
+The component of the loading vector for the feature concave.points\_mean
+is -0.2608538. This component is largest contributor to PC1 (although
+other components such as concavity\_mean have similar values). This
+suggests that it plays a key role in driving the variation captured by
+PC1 and is highly influential in distinguishing between malignant and
+benign samples.
+
+\section{4. Hierarchical Clustering}\label{hierarchical-clustering}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Scale the wisc.data data using the "scale()" function}
+\NormalTok{data.scaled }\OtherTok{\textless{}{-}} \FunctionTok{scale}\NormalTok{(wisc.data)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\#Calculate the (Euclidean) distances between all pairs of observations in the new scaled dataset and assign the result to data.dist.}
+
+\NormalTok{data.dist }\OtherTok{\textless{}{-}} \FunctionTok{dist}\NormalTok{(data.scaled)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Create a hierarchical clustering model using complete linkage. Manually specify the method argument to hclust() and assign the results to wisc.hclust.}
+
+\NormalTok{wisc.hclust }\OtherTok{\textless{}{-}} \FunctionTok{hclust}\NormalTok{(data.dist, }\AttributeTok{method =} \StringTok{"complete"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\subsubsection{Results of hierarchical
+clustering}\label{results-of-hierarchical-clustering}
+
+Let's use the hierarchical clustering model you just created to
+determine a height (or distance between clusters) where a certain number
+of clusters exists.
+
+\subsection{Q10. Using the plot() and abline() functions, what is the
+height at which the clustering model has 4
+clusters?}\label{q10.-using-the-plot-and-abline-functions-what-is-the-height-at-which-the-clustering-model-has-4-clusters}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{plot}\NormalTok{(wisc.hclust)}
+\FunctionTok{abline}\NormalTok{(}\AttributeTok{h =} \DecValTok{19}\NormalTok{, }\AttributeTok{col =} \StringTok{"red"}\NormalTok{, }\AttributeTok{lty =} \DecValTok{2}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{BIMM_143_lab_08_files/figure-pdf/unnamed-chunk-24-1.pdf}}
+
+The height at which the clustering model has 4 clusters is approximately
+19. This was determined by visually inspecting the dendrogram and
+drawing a horizontal line at the height where it intersects four
+distinct branches (clusters).
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Use cutree() to cut the tree so that it has 4 clusters. Assign the output to the variable wisc.hclust.clusters.}
+
+\NormalTok{wisc.hclust.clusters }\OtherTok{\textless{}{-}} \FunctionTok{cutree}\NormalTok{(wisc.hclust, }\AttributeTok{k =} \DecValTok{4}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\#Use the table() function to compare the cluster membership to the actual diagnoses.}
+
+\FunctionTok{table}\NormalTok{(wisc.hclust.clusters, diagnosis)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+                    diagnosis
+wisc.hclust.clusters   B   M
+                   1  12 165
+                   2   2   5
+                   3 343  40
+                   4   0   2
+\end{verbatim}
+
+\subsection{Q11. OPTIONAL: Can you find a better cluster vs diagnoses
+match by cutting into a different number of clusters between 2 and 6?
+How do you judge the quality of your result in each
+case?}\label{q11.-optional-can-you-find-a-better-cluster-vs-diagnoses-match-by-cutting-into-a-different-number-of-clusters-between-2-and-6-how-do-you-judge-the-quality-of-your-result-in-each-case}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Trying k = 2}
+\NormalTok{wisc.hclust.clusters2 }\OtherTok{\textless{}{-}} \FunctionTok{cutree}\NormalTok{(wisc.hclust, }\AttributeTok{k =} \DecValTok{2}\NormalTok{)}
+\FunctionTok{table}\NormalTok{(wisc.hclust.clusters2, diagnosis)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+                     diagnosis
+wisc.hclust.clusters2   B   M
+                    1 357 210
+                    2   0   2
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# k = 6}
+\NormalTok{wisc.hclust.clusters6 }\OtherTok{\textless{}{-}} \FunctionTok{cutree}\NormalTok{(wisc.hclust, }\AttributeTok{k =} \DecValTok{6}\NormalTok{)}
+\FunctionTok{table}\NormalTok{(wisc.hclust.clusters6, diagnosis)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+                     diagnosis
+wisc.hclust.clusters6   B   M
+                    1  12 165
+                    2   0   5
+                    3 331  39
+                    4   2   0
+                    5  12   1
+                    6   0   2
+\end{verbatim}
+
+\subsubsection{Using different methods}\label{using-different-methods}
+
+\subsection{Q12. Which method gives your favorite results for the same
+data.dist dataset? Explain your
+reasoning.}\label{q12.-which-method-gives-your-favorite-results-for-the-same-data.dist-dataset-explain-your-reasoning.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Single}
+\FunctionTok{plot}\NormalTok{(}\FunctionTok{hclust}\NormalTok{(}\FunctionTok{dist}\NormalTok{(data.scaled), }\AttributeTok{method =} \StringTok{"single"}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{BIMM_143_lab_08_files/figure-pdf/unnamed-chunk-28-1.pdf}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Complete}
+\FunctionTok{plot}\NormalTok{(}\FunctionTok{hclust}\NormalTok{(}\FunctionTok{dist}\NormalTok{(data.scaled), }\AttributeTok{method =} \StringTok{"complete"}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{BIMM_143_lab_08_files/figure-pdf/unnamed-chunk-29-1.pdf}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Average}
+\FunctionTok{plot}\NormalTok{(}\FunctionTok{hclust}\NormalTok{(}\FunctionTok{dist}\NormalTok{(data.scaled), }\AttributeTok{method =} \StringTok{"average"}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{BIMM_143_lab_08_files/figure-pdf/unnamed-chunk-30-1.pdf}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# ward.D2}
+\FunctionTok{plot}\NormalTok{(}\FunctionTok{hclust}\NormalTok{(}\FunctionTok{dist}\NormalTok{(data.scaled), }\AttributeTok{method =} \StringTok{"ward.D2"}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{BIMM_143_lab_08_files/figure-pdf/unnamed-chunk-31-1.pdf}}
+
+I like the method = ``ward.D2'' the most because it seems to create nice
+compact, well-separated clusters. It minimizes within-cluster variance
+and provides the the clearest separation between malignant and benign
+groups.
+
+\section{5. Combining Methods}\label{combining-methods}
+
+\subsubsection{Clustering on PCA
+results}\label{clustering-on-pca-results}
+
+Using the minimum number of principal components required to describe at
+least 90\% of the variability in the data, create a hierarchical
+clustering model with the linkage method=``ward.D2''. We use Ward's
+criterion here because it is based on multidimensional variance like
+principal components analysis. Assign the results to wisc.pr.hclust.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Use enough PCs for ≥ 90\% variance}
+\CommentTok{\# wisc.pr$x[, 1:7]}
+
+\CommentTok{\# Hierarchical clustering on PCA space}
+\NormalTok{wisc.pr.hclust }\OtherTok{\textless{}{-}} \FunctionTok{hclust}\NormalTok{(}\FunctionTok{dist}\NormalTok{( wisc.pr}\SpecialCharTok{$}\NormalTok{x[, }\DecValTok{1}\SpecialCharTok{:}\DecValTok{7}\NormalTok{]), }\AttributeTok{method =} \StringTok{"ward.D2"}\NormalTok{)}
+\FunctionTok{plot}\NormalTok{(wisc.pr.hclust)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{BIMM_143_lab_08_files/figure-pdf/unnamed-chunk-32-1.pdf}}
+
+Find out more about our two main clusters
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Cut PCA{-}based hierarchical tree into 2 clusters}
+\NormalTok{grps }\OtherTok{\textless{}{-}} \FunctionTok{cutree}\NormalTok{(wisc.pr.hclust, }\AttributeTok{k=}\DecValTok{2}\NormalTok{)}
+
+\CommentTok{\# Check cluster sizes}
+\FunctionTok{table}\NormalTok{(grps)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+grps
+  1   2 
+216 353 
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Compare clusters to true diagnoses}
+\FunctionTok{table}\NormalTok{(grps, diagnosis)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+    diagnosis
+grps   B   M
+   1  28 188
+   2 329  24
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Visualize clusters on PC1 vs PC2 plot}
+
+\FunctionTok{ggplot}\NormalTok{(wisc.pr}\SpecialCharTok{$}\NormalTok{x) }\SpecialCharTok{+}
+  \FunctionTok{aes}\NormalTok{(PC1, PC2) }\SpecialCharTok{+}
+  \FunctionTok{geom\_point}\NormalTok{(}\AttributeTok{col=}\NormalTok{grps)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{BIMM_143_lab_08_files/figure-pdf/unnamed-chunk-35-1.pdf}}
+
+OPTIONAL: library(rgl) plot3d(wisc.pr\$x{[},1:3{]}, xlab=``PC 1'',
+ylab=``PC 2'', zlab=``PC 3'', cex=1.5, size=1, type=``s'', col=grps)
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\#Use the distance along the first 7 PCs for clustering i.e. wisc.pr$x[, 1:7]}
+\NormalTok{wisc.pr.hclust }\OtherTok{\textless{}{-}} \FunctionTok{hclust}\NormalTok{(}\FunctionTok{dist}\NormalTok{(wisc.pr}\SpecialCharTok{$}\NormalTok{x[, }\DecValTok{1}\SpecialCharTok{:}\DecValTok{7}\NormalTok{]), }\AttributeTok{method =} \StringTok{"ward.D2"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Cut this hierarchical clustering model into 2 clusters and assign the results to wisc.pr.hclust.clusters.}
+
+\NormalTok{wisc.pr.hclust.clusters }\OtherTok{\textless{}{-}} \FunctionTok{cutree}\NormalTok{(wisc.pr.hclust, }\AttributeTok{k=}\DecValTok{2}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+Using table(), compare the results from your new hierarchical clustering
+model with the actual diagnoses.
+
+\section{Q13. How well does the newly created hclust model with two
+clusters separate out the two ``M'' and ``B''
+diagnoses?}\label{q13.-how-well-does-the-newly-created-hclust-model-with-two-clusters-separate-out-the-two-m-and-b-diagnoses}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Compare to actual diagnoses}
+\FunctionTok{table}\NormalTok{(wisc.pr.hclust.clusters, diagnosis)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+                       diagnosis
+wisc.pr.hclust.clusters   B   M
+                      1  28 188
+                      2 329  24
+\end{verbatim}
+
+The new PCA-based hierarchical clustering model separates the two
+diagnoses fairly well. One cluster is mostly malignant and the other is
+mostly benign, with only some overlap between groups.
+
+\subsection{Q14. How well do the hierarchical clustering models you
+created in the previous sections (i.e.~without first doing PCA) do in
+terms of separating the diagnoses? Again, use the table() function to
+compare the output of each model (wisc.hclust.clusters and
+wisc.pr.hclust.clusters) with the vector containing the actual
+diagnoses.}\label{q14.-how-well-do-the-hierarchical-clustering-models-you-created-in-the-previous-sections-i.e.-without-first-doing-pca-do-in-terms-of-separating-the-diagnoses-again-use-the-table-function-to-compare-the-output-of-each-model-wisc.hclust.clusters-and-wisc.pr.hclust.clusters-with-the-vector-containing-the-actual-diagnoses.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{table}\NormalTok{(wisc.hclust.clusters, diagnosis)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+                    diagnosis
+wisc.hclust.clusters   B   M
+                   1  12 165
+                   2   2   5
+                   3 343  40
+                   4   0   2
+\end{verbatim}
+
+The hierarchical clustering without PCA separates the diagnoses less
+well. The clusters are more mixed and the distinction between benign and
+malignant is not as clear compared to the PCA-based model.
+
+\#6. Sensitivity/Specificity
+
+\subsection{Q15. OPTIONAL: Which of your analysis procedures resulted in
+a clustering model with the best specificity? How about
+sensitivity?}\label{q15.-optional-which-of-your-analysis-procedures-resulted-in-a-clustering-model-with-the-best-specificity-how-about-sensitivity}
+
+The PCA-based hierarchical clustering provided both the best specificity
+and sensitivity. For specificity, the PCA-based model grouped the most
+benign samples correctly. For sensitivity, PCA-based also identified
+malignant cases and represented them decently well in one cluster.
+
+\section{7. Prediction}\label{prediction}
+
+predict() function
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\#url \textless{}{-} "new\_samples.csv"}
+\NormalTok{url }\OtherTok{\textless{}{-}} \StringTok{"https://tinyurl.com/new{-}samples{-}CSV"}
+\NormalTok{new }\OtherTok{\textless{}{-}} \FunctionTok{read.csv}\NormalTok{(url)}
+\NormalTok{npc }\OtherTok{\textless{}{-}} \FunctionTok{predict}\NormalTok{(wisc.pr, }\AttributeTok{newdata=}\NormalTok{new)}
+\NormalTok{npc}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+           PC1       PC2        PC3        PC4       PC5        PC6        PC7
+[1,]  2.576616 -3.135913  1.3990492 -0.7631950  2.781648 -0.8150185 -0.3959098
+[2,] -4.754928 -3.009033 -0.1660946 -0.6052952 -1.140698 -1.2189945  0.8193031
+            PC8       PC9       PC10      PC11      PC12      PC13     PC14
+[1,] -0.2307350 0.1029569 -0.9272861 0.3411457  0.375921 0.1610764 1.187882
+[2,] -0.3307423 0.5281896 -0.4855301 0.7173233 -1.185917 0.5893856 0.303029
+          PC15       PC16        PC17        PC18        PC19       PC20
+[1,] 0.3216974 -0.1743616 -0.07875393 -0.11207028 -0.08802955 -0.2495216
+[2,] 0.1299153  0.1448061 -0.40509706  0.06565549  0.25591230 -0.4289500
+           PC21       PC22       PC23       PC24        PC25         PC26
+[1,]  0.1228233 0.09358453 0.08347651  0.1223396  0.02124121  0.078884581
+[2,] -0.1224776 0.01732146 0.06316631 -0.2338618 -0.20755948 -0.009833238
+             PC27        PC28         PC29         PC30
+[1,]  0.220199544 -0.02946023 -0.015620933  0.005269029
+[2,] -0.001134152  0.09638361  0.002795349 -0.019015820
+\end{verbatim}
+
+Plotting
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{plot}\NormalTok{(wisc.pr}\SpecialCharTok{$}\NormalTok{x[,}\DecValTok{1}\SpecialCharTok{:}\DecValTok{2}\NormalTok{], }\AttributeTok{col=}\NormalTok{grps)}
+\FunctionTok{points}\NormalTok{(npc[,}\DecValTok{1}\NormalTok{], npc[,}\DecValTok{2}\NormalTok{], }\AttributeTok{col=}\StringTok{"blue"}\NormalTok{, }\AttributeTok{pch=}\DecValTok{16}\NormalTok{, }\AttributeTok{cex=}\DecValTok{3}\NormalTok{)}
+\FunctionTok{text}\NormalTok{(npc[,}\DecValTok{1}\NormalTok{], npc[,}\DecValTok{2}\NormalTok{], }\FunctionTok{c}\NormalTok{(}\DecValTok{1}\NormalTok{,}\DecValTok{2}\NormalTok{), }\AttributeTok{col=}\StringTok{"white"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{BIMM_143_lab_08_files/figure-pdf/unnamed-chunk-41-1.pdf}}
+
+\subsection{Q16. Which of these new patients should we prioritize for
+follow up based on your
+results?}\label{q16.-which-of-these-new-patients-should-we-prioritize-for-follow-up-based-on-your-results}
+
+We should prioritize Patient 1 because it falls within the malignant
+cluster region. This indicates a higher likelihood of malignancy
+compared to Patient 2.
+
+\section{8. About this Document}\label{about-this-document}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{sessionInfo}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+R version 4.5.3 (2026-03-11 ucrt)
+Platform: x86_64-w64-mingw32/x64
+Running under: Windows 11 x64 (build 26200)
+
+Matrix products: default
+  LAPACK version 3.12.1
+
+locale:
+[1] LC_COLLATE=English_United States.utf8 
+[2] LC_CTYPE=English_United States.utf8   
+[3] LC_MONETARY=English_United States.utf8
+[4] LC_NUMERIC=C                          
+[5] LC_TIME=English_United States.utf8    
+
+time zone: America/Los_Angeles
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] ggplot2_4.0.3
+
+loaded via a namespace (and not attached):
+ [1] vctrs_0.7.3        cli_3.6.6          knitr_1.51         rlang_1.2.0       
+ [5] xfun_0.57          generics_0.1.4     S7_0.2.2           jsonlite_2.0.0    
+ [9] labeling_0.4.3     glue_1.8.1         htmltools_0.5.9    scales_1.4.0      
+[13] rmarkdown_2.31     grid_4.5.3         evaluate_1.0.5     tibble_3.3.1      
+[17] fastmap_1.2.0      yaml_2.3.12        lifecycle_1.0.5    compiler_4.5.3    
+[21] dplyr_1.2.1        RColorBrewer_1.1-3 pkgconfig_2.0.3    farver_2.1.2      
+[25] digest_0.6.39      R6_2.6.1           tidyselect_1.2.1   pillar_1.11.1     
+[29] magrittr_2.0.5     withr_3.0.2        tools_4.5.3        gtable_0.3.6      
+\end{verbatim}
+
+
+
+
+\end{document}
