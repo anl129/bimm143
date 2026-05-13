@@ -1,0 +1,56 @@
+---
+title: "Class05"
+author: "Alana Luu"
+format: pdf
+editor: visual
+---
+
+# Lab 05
+
+## BIMM 143
+
+### Alana Luu
+
+> **Q1: Make a ggplot plot**
+
+```{r}
+x <- 1:5
+x + 1
+```
+
+Let's make a graph
+
+```{r}
+library(ggplot2)
+
+ggplot(cars) +
+  aes(x=speed, y=dist) +
+  geom_point(col="BLUE")
+```
+```{r}
+library(ggplot2)
+
+ggplot(data=mpg) +
+  aes(x=displ, y=hwy,color=class, shape=factor(cyl)) +
+  geom_point() +
+  facet_wrap(~cyl) +
+  geom_point() +
+  theme_classic() +
+  labs(title="Cars", subtitle = "hwy mileage", caption="mydata", x="Displacement", y="Mileage")
+```
+```{r}
+url <- "https://bioboot.github.io/bimm143_S20/class-material/up_down_expression.txt"
+genes <- read.delim(url)
+head(genes)
+nrow(genes)
+table(genes$State)
+# number of up-regulated genes:
+up <- table(genes$State)["up"]
+
+# total number of genes:
+total <- nrow(genes)
+
+# fraction of up-regulated genes:
+frac <- up / total
+
+```
